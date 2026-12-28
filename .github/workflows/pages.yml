@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           SRC="https://site-sgkzfy.freebuff.site"
-          mkdir -p public/assets public/sfx
+          mkdir -p public/assets public/sfx public/menu
           curl -fsSL "$SRC/" -o public/index.html
           touch public/.nojekyll
           grep -oE '\./assets/[A-Za-z0-9._-]+' public/index.html | sort -u > /tmp/first.txt
@@ -34,6 +34,9 @@ jobs:
           done < /tmp/fonts.txt
           for f in shot_rifle.ogg shot_smg.ogg shot_sniper.ogg shot_pistol.ogg reload.ogg swap.ogg CREDITS.txt; do
             curl -fsSL "$SRC/sfx/$f" -o "public/sfx/$f"
+          done
+          for f in hero.jpg mode-zone.jpg mode-lonewolf.jpg mode-team.jpg mode-ffa.jpg mode-tdm.jpg map-warehouse.jpg map-house.jpg; do
+            curl -fsSL "$SRC/menu/$f" -o "public/menu/$f"
           done
           find public -type f -printf '%s %p\n' | sort -n
       - uses: actions/configure-pages@v5
