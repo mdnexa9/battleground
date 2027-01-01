@@ -17,26 +17,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Fetch the published game
+      - name: Fetch the published MD Nexa page
         run: |
           set -euo pipefail
           SRC="https://site-sgkzfy.freebuff.site"
-          mkdir -p public/assets public/brand public/menu
+          mkdir -p public/brand
           curl -fsSL "$SRC/" -o public/index.html
           touch public/.nojekyll
-          grep -oE '\./assets/[A-Za-z0-9._-]+' public/index.html | sort -u > /tmp/first.txt
-          while read -r a; do
-            curl -fsSL "$SRC/${a#./}" -o "public/${a#./}"
-          done < /tmp/first.txt
-          grep -rhoE 'cairo-[A-Za-z0-9._-]+\.(woff2?|ttf)' public/assets/*.css | sort -u > /tmp/fonts.txt
-          while read -r f; do
-            curl -fsSL "$SRC/assets/$f" -o "public/assets/$f"
-          done < /tmp/fonts.txt
-          # brand assets and menu art (public/ files keep their plain paths in index.html)
-          for f in brand/logo.svg menu/hero.jpg menu/map-house.jpg menu/map-warehouse.jpg \
-                   menu/mode-ffa.jpg menu/mode-lonewolf.jpg menu/mode-tdm.jpg menu/mode-team.jpg menu/mode-zone.jpg; do
-            curl -fsSL "$SRC/$f" -o "public/$f"
-          done
+          curl -fsSL "$SRC/brand/logo.svg" -o public/brand/logo.svg
           find public -type f -printf '%s %p\n' | sort -n
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
